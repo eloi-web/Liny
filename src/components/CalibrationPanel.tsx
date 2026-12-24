@@ -188,7 +188,7 @@ export default function CalibrationPanel({
                 className={`absolute inset-0 border border-white/20 transition-colors duration-200 rounded-full ${showLogs ? 'bg-neon-green border-neon-green' : 'bg-[#0c0c0c]'}`}
               />
               <div
-                className={`absolute top-[2px] left-[2px] w-4 h-4 rounded-full transition-transform duration-200 ${showLogs ? 'bg-black translate-x-[18px]' : 'bg-white'}`}
+                className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full transition-transform duration-200 ${showLogs ? 'bg-black translate-x-4.5' : 'bg-white'}`}
               />
             </div>
           </div>
@@ -213,7 +213,7 @@ export default function CalibrationPanel({
                 className={`absolute inset-0 border border-white/20 transition-colors duration-200 rounded-full ${voiceEnabled ? 'bg-neon-green border-neon-green' : 'bg-[#0c0c0c]'}`}
               />
               <div
-                className={`absolute top-[2px] left-[2px] w-4 h-4 rounded-full transition-transform duration-200 ${voiceEnabled ? 'bg-black translate-x-[18px]' : 'bg-white'}`}
+                className={`absolute top-0.5 left-0.5 w-4 h-4 rounded-full transition-transform duration-200 ${voiceEnabled ? 'bg-black translate-x-4.5' : 'bg-white'}`}
               />
             </div>
           </div>
