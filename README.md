@@ -49,4 +49,4 @@ npm run preview
 
 [`vercel.json`](vercel.json) sets `Cross-Origin-Opener-Policy` and `Cross-Origin-Embedder-Policy` so browsers can enable multi-threaded WASM inference (`crossOriginIsolated`). Redeploy after pulling those headers for the live site to pick them up.
 
-**First visit:** the model downloads from Hugging Face and may take a while on slow networks; later visits use the browser cache.
+**First visit:** the model downloads from Hugging Face and may take a while on slow networks(probably like 2 minutes); later visits use the browser cache.
