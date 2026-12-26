@@ -111,6 +111,7 @@ input[type=range].cursor-ns-resize::-webkit-slider-thumb {
 }
 
 body:has(#calibration-modal) header,
+body:has(#feedback-modal) header,
 body.calibration-open header {
   opacity: 0 !important;
   pointer-events: none !important;
@@ -141,4 +142,33 @@ header {
 
 .start-scanner-btn:hover {
   animation: start-scanner-bounce 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.feedback-select {
+  background-image: none;
+}
+
+.feedback-select::-ms-expand {
+  display: none;
+}
+
+@keyframes feedback-thanks-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.feedback-thanks-rise {
+  animation: feedback-thanks-rise 0.38s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .feedback-thanks-rise {
+    animation: none;
+  }
 }
