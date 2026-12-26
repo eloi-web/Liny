@@ -20,7 +20,11 @@ function persistDismissed() {
   }
 }
 
-export default function BetaNotice() {
+interface BetaNoticeProps {
+  onOpenFeedback: () => void;
+}
+
+export default function BetaNotice({ onOpenFeedback }: BetaNoticeProps) {
   const [visible, setVisible] = useState(() => !wasDismissed());
 
   if (!visible) return null;
@@ -56,6 +60,13 @@ export default function BetaNotice() {
         <p className="text-xs text-white font-sans leading-relaxed drop-shadow-sm">
           First visit downloads the model. Mobile scans can take a few seconds — that&apos;s expected.
         </p>
+        <button
+          type="button"
+          onClick={onOpenFeedback}
+          className="mt-2.5 text-xs text-white underline underline-offset-2 hover:text-white/80 cursor-pointer"
+        >
+          Report a problem
+        </button>
       </div>
     </div>
   );
