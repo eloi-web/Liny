@@ -1,4 +1,4 @@
-import { Camera, Download, List, X } from 'lucide-react';
+import { Download, List, ScanSearch, X } from 'lucide-react';
 
 export interface Capture {
   id: string;
@@ -16,7 +16,7 @@ interface CaptureGalleryProps {
 export default function CaptureGallery({ isOpen, captures, onClose }: CaptureGalleryProps) {
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-50 bg-[#0c0c0c] border-t border-white/10 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${isOpen ? 'translate-y-0' : 'translate-y-full'}`}
+      className={`fixed inset-x-0 bottom-0 z-50 bg-oil-black border-t border-white/10 transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] ${isOpen ? 'translate-y-0' : 'translate-y-full'}`}
       style={{ height: '88vh' }}
     >
       <div className="w-full h-full flex flex-col pt-3 px-5 pb-8 overflow-hidden relative">
@@ -27,7 +27,7 @@ export default function CaptureGallery({ isOpen, captures, onClose }: CaptureGal
 
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-black text-white tracking-tight uppercase font-mono flex items-center gap-2">
-            <Camera className="w-5 h-5 text-neon-green" />
+            <ScanSearch className="w-5 h-5 text-neon-green" />
             CAPTURE LOG
           </h2>
           <button
@@ -41,7 +41,7 @@ export default function CaptureGallery({ isOpen, captures, onClose }: CaptureGal
         <div className="flex-1 overflow-y-auto custom-scrollbar flex flex-col pb-6 pr-1">
           {captures.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-white/30 space-y-4">
-              <Camera className="w-16 h-16 opacity-20" />
+              <ScanSearch className="w-16 h-16 opacity-20" />
               <p className="font-mono text-xs tracking-widest">NO CAPTURES DETECTED</p>
             </div>
           ) : (
