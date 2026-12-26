@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Webcam from 'react-webcam';
 import {
-  Camera,
+  ScanSearch,
   Eye,
   EyeOff,
   List,
@@ -15,6 +15,7 @@ import {
 import AsciiWind from './AsciiWind';
 import BetaNotice from './BetaNotice';
 import CalibrationPanel from './CalibrationPanel';
+import FeedbackForm from './FeedbackForm';
 import CaptureGallery, { Capture, CaptureThumbnail } from './CaptureGallery';
 import { useDetectorModel } from '../hooks/useDetectorModel';
 import { detectObjects, retuneDetector } from '../utils/detector';
@@ -83,6 +84,7 @@ export default function Scanner() {
   const [zoom, setZoom] = useState(() => getInitialSettings().zoom);
   const [showLogs, setShowLogs] = useState(() => getInitialSettings().showLogs);
   const [showControls, setShowControls] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [hudVisible, setHudVisible] = useState(() => getInitialSettings().hudVisible);
   const [currentFps, setCurrentFps] = useState(60);
   const [adaptiveThrottleActive, setAdaptiveThrottleActive] = useState(false);
@@ -578,7 +580,7 @@ export default function Scanner() {
       >
         {!isScanning && !isLoading && (
           <>
-            <BetaNotice />
+            {!feedbackOpen && <BetaNotice onOpenFeedback={() => setFeedbackOpen(true)} />}
             <div className="hidden md:block absolute inset-y-0 left-0 w-[68%] z-0 pointer-events-none">
               <AsciiWind />
             </div>
@@ -588,14 +590,21 @@ export default function Scanner() {
               </h1>
               <p className="text-sm md:text-base text-gray-300 font-sans mb-8 max-w-md leading-relaxed">
                 Real-time object detection through your camera. Your video remains 100% private and
-                processed on device.
+                processed on your own device.
               </p>
               <button
                 onClick={toggleScanner}
-                className="start-scanner-btn w-full sm:w-[450px] h-12 px-10 bg-white text-black font-semibold font-mono text-sm rounded-full hover:bg-white/90 border border-white flex items-center justify-center gap-2 tracking-wide cursor-pointer"
+                className="start-scanner-btn w-full sm:w-112.5 h-12 px-10 bg-white text-black font-semibold font-mono text-sm rounded-full hover:bg-white/90 border border-white flex items-center justify-center gap-2 tracking-wide cursor-pointer"
               >
-                <Camera className="w-3.5 h-3.5" />
+                <ScanSearch className="w-3.5 h-3.5" />
                 Start scanner
+              </button>
+              <button
+                type="button"
+                onClick={() => setFeedbackOpen(true)}
+                className="mt-4 text-sm text-gray-300 hover:text-white underline underline-offset-4 cursor-pointer"
+              >
+                Send feedback
               </button>
             </div>
           </>
@@ -832,14 +841,14 @@ export default function Scanner() {
 
       {isScanning && (
         <div className="fixed bottom-8 left-0 right-0 z-40 flex flex-col items-center justify-center px-4">
-          <div className="flex items-center justify-between w-full max-w-[320px] sm:max-w-[380px] mx-auto glass-panel p-2 rounded-4xl shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+          <div className="flex items-center justify-between w-full max-w-[320px] sm:max-w-95 mx-auto glass-panel p-2 rounded-4xl shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
             <CaptureThumbnail captures={captures} onOpen={() => setIsGalleryOpen(true)} />
 
             <button
               onClick={captureScreenshot}
-              className="w-[72px] h-[72px] rounded-full bg-transparent border-4 border-white/80 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer shrink-0"
+              className="w-18 h-18 rounded-full bg-transparent border-4 border-white/80 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform cursor-pointer shrink-0"
             >
-              <div className="w-[56px] h-[56px] bg-white rounded-full transition-transform active:scale-90 shadow-lg" />
+              <div className="w-14 h-14 bg-white rounded-full transition-transform active:scale-90 shadow-lg" />
             </button>
 
             <button
@@ -853,6 +862,8 @@ export default function Scanner() {
           </div>
         </div>
       )}
+
+      {feedbackOpen && <FeedbackForm onClose={() => setFeedbackOpen(false)} />}
 
       <CaptureGallery
         isOpen={isGalleryOpen}
