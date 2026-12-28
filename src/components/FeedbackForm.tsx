@@ -1,5 +1,6 @@
 import { FormEvent, useState } from 'react';
 import { Check, ChevronDown, MessageCircleText, X } from 'lucide-react';
+import { submitFeedback } from '../utils/submitFeedback';
 
 interface FeedbackFormProps {
   onClose: () => void;
@@ -67,10 +68,23 @@ export default function FeedbackForm({ onClose }: FeedbackFormProps) {
   const [details, setDetails] = useState('');
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState('');
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    setSubmitted(true);
+    if (sending) return;
+
+    setSending(true);
+    setError('');
+    try {
+      await submitFeedback({ device, browser, issue, details, email });
+      setSubmitted(true);
+    } catch {
+      setError('Could not send. Check your connection and try again.');
+    } finally {
+      setSending(false);
+    }
   };
 
   return (
@@ -106,7 +120,7 @@ export default function FeedbackForm({ onClose }: FeedbackFormProps) {
                 <Check className="w-4 h-4" strokeWidth={2.75} />
               </span>
             </div>
-            <p className="text-base font-sans text-off-white mb-2">Thanks for the feedback(but I'm still working on it, for now its just a sample of what it will look like).</p>
+            <p className="text-base font-sans text-off-white mb-2">Thanks for the feedback.</p>
             <p className="text-xs text-gray-400 leading-relaxed mb-5">
               You can close this window now.
             </p>
@@ -182,11 +196,18 @@ export default function FeedbackForm({ onClose }: FeedbackFormProps) {
               />
             </label>
 
+            {error ? (
+              <p className="text-xs text-red-300 leading-relaxed" role="alert">
+                {error}
+              </p>
+            ) : null}
+
             <button
               type="submit"
-              className="mt-1 w-full h-12 rounded-full bg-white text-black font-semibold font-mono text-sm hover:bg-white/90 cursor-pointer"
+              disabled={sending}
+              className="mt-1 w-full h-12 rounded-full bg-white text-black font-semibold font-mono text-sm hover:bg-white/90 cursor-pointer disabled:opacity-60 disabled:cursor-wait"
             >
-              Send feedback
+              {sending ? 'Sending...' : 'Send feedback'}
             </button>
           </form>
         )}
